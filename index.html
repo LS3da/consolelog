@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>console.log の使い方</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>console.log の使い方</h1>
+    </header>
+
+    <main>
+        <section id="what-is-console-log">
+            <h2>console.log とは？</h2>
+            <p><code>console.log()</code> は、ウェブ開発者がデバッグ（プログラムの誤りを見つけて修正すること）を助けるために、ブラウザの開発者コンソールにメッセージやオブジェクトを出力するための関数です。</p>
+        </section>
+
+        <section id="basic-usage">
+            <h2>基本的な使い方</h2>
+            <p>最も簡単な使い方は、コンソールに文字列を出力することです。</p>
+            <pre><button class="copy-btn">Copy</button><code>console.log("こんにちは、コンソール！");</code></pre>
+            <p>コンソールには「こんにちは、コンソール！」と表示されます。</p>
+        </section>
+
+        <section id="multiple-values">
+            <h2>複数の値を出力する</h2>
+            <p>カンマ区切りで複数の値を出力できます。</p>
+            <pre><button class="copy-btn">Copy</button><code>const user = "太郎";
+const age = 30;
+console.log("名前:", user, "年齢:", age);</code></pre>
+            <p>コンソールには「名前: 太郎 年齢: 30」と表示されます。</p>
+        </section>
+
+        <section id="objects-and-arrays">
+            <h2>オブジェクトと配列</h2>
+            <p>オブジェクトや配列も簡単に出力でき、コンソールで中身を展開して確認できます。</p>
+            <pre><button class="copy-btn">Copy</button><code>const fruits = ["りんご", "バナナ", "みかん"];
+const person = { name: "花子", city: "東京" };
+
+console.log(fruits);
+console.log(person);</code></pre>
+        </section>
+
+        <section id="styling">
+            <h2>出力をスタイリングする</h2>
+            <p><code>%c</code> 指示子を使って、CSSでコンソールの出力をスタイリングできます。</p>
+            <pre><button class="copy-btn">Copy</button><code>console.log("%cこれはスタイリングされたテキストです", "color: blue; font-size: 20px;");</code></pre>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 console.log 解説</p>
+    </footer>
+
+    <script>
+        document.querySelectorAll('.copy-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                const code = button.nextElementSibling.innerText;
+                navigator.clipboard.writeText(code).then(() => {
+                    button.textContent = 'Copied!';
+                    button.classList.add('copied');
+                    setTimeout(() => {
+                        button.textContent = 'Copy';
+                        button.classList.remove('copied');
+                    }, 2000);
+                }).catch(err => {
+                    console.error('Copy failed', err);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
